@@ -524,6 +524,32 @@ function ZBVars{T}(G::Grid) where {T<:AbstractFloat}
                             halosstx=halosstx,halossty=halossty)
 end
 
+"""Tendencies of the subgrid closure (`Parameter` field `closure`), in the units of du, dv, dη."""
+@with_kw struct ClosureVars{T<:AbstractFloat}
+
+    # to be specified
+    nx::Int
+    ny::Int
+    bc::String
+
+    nux::Int = if (bc == "periodic") nx else nx-1 end   # u-grid in x-direction
+    nuy::Int = ny                                       # u-grid in y-direction
+    nvx::Int = nx                                       # v-grid in x-direction
+    nvy::Int = ny-1                                     # v-grid in y-direction
+
+    Su::Array{T,2} = zeros(T,nux,nuy)       # u-tendency on the interior u-points
+    Sv::Array{T,2} = zeros(T,nvx,nvy)       # v-tendency on the interior v-points
+    Sη::Array{T,2} = zeros(T,nx,ny)         # η-tendency on the interior T-points
+end
+
+"""Generator function for Closure VarCollection."""
+function ClosureVars{T}(G::Grid) where {T<:AbstractFloat}
+
+    @unpack nx,ny,bc = G
+
+    return ClosureVars{T}(nx=nx,ny=ny,bc=bc)
+end
+
 """Preallocate the diagnostic variables and return them as matrices in structs."""
 function preallocate(   ::Type{T},
                         ::Type{Tprog},
@@ -541,6 +567,7 @@ function preallocate(   ::Type{T},
     SL = SemiLagrangeVars{T}(G)
     PV = PrognosticVars{T}(G)
     ZB = ZBVars{Tprog}(G)
+    CL = ClosureVars{T}(G)
 
-    return DiagnosticVars{T,Tprog}(RK,TD,VF,VT,BN,BD,AH,LP,SM,SL,PV,ZB)
+    return DiagnosticVars{T,Tprog}(RK,TD,VF,VT,BN,BD,AH,LP,SM,SL,PV,ZB,CL)
 end

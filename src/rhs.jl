@@ -54,6 +54,7 @@ function rhs_nonlinear!(u::AbstractMatrix,
     # adding the terms
     momentum_u!(Diag,S,t)
     momentum_v!(Diag,S,t)
+    closure_substep!(u,v,η,Diag,S)
 end
 
 """Tendencies du,dv of
@@ -90,6 +91,7 @@ function rhs_linear!(   u::AbstractMatrix,
     # adding the terms
     momentum_u!(Diag,S,t)
     momentum_v!(Diag,S,t)
+    closure_substep!(u,v,η,Diag,S)
 end
 
 """ Update advective and Coriolis tendencies."""

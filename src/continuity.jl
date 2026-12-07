@@ -95,4 +95,8 @@ function continuity!(   u::AbstractMatrix,
     else
         continuity_itself!(Diag,S,t)
     end
+
+    if S.parameters.closure !== nothing && S.parameters.closure_placement == "substep"
+        add_closure_thickness!(Diag.Tendencies.dη,Diag.Closure)
+    end
 end

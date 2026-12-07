@@ -269,6 +269,10 @@ function time_integration(S::ModelSetup{T,Tprog}) where {T<:AbstractFloat,Tprog<
             bottom_drag!(u0rhs,v0rhs,η0rhs,Diag,S)
             diffusion!(u0rhs,v0rhs,Diag,S)
             add_drag_diff_tendencies!(u0,v0,Diag,S)
+            if S.parameters.closure !== nothing && S.parameters.closure_placement == "step"
+                closure_tendencies!(S.parameters.closure,Diag.Closure,u0rhs,v0rhs,η0rhs,Diag,S)
+                add_closure_step!(u0,v0,η0,Diag.Closure,S)
+            end
             ghost_points_uv!(u0,v0,S)
         end
 

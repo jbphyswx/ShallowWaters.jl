@@ -76,6 +76,10 @@
     zb_filtered::Bool=true              # apply a filter to entries in the forcing tensor?
     N::Int=1                            # how many times to apply filter to entries in ZB forcing tensor
 
+    # CLOSURE OPTIONS
+    closure=nothing                     # subgrid closure: an object with a `closure_tendencies!` method, or nothing
+    closure_placement::String="substep" # "substep" (every RK substep) or "step" (once per time step with the dissipation)
+
     # MOMENTUM ADVECTION OPTIONS
     adv_scheme::String="ArakawaHsu"     # "Sadourny" or "ArakawaHsu"
     dynamics::String="nonlinear"        # "linear" or "nonlinear"
@@ -159,6 +163,7 @@
     @assert get_id_mode in ["continue","fill","specific"] "get_id_mode $get_id_mode unsupported."
     @assert !(zb_forcing_momentum && zb_forcing_dissipation)   "Model is adding the ZB forcing to both the momentum and dissipation calculations, should only add to one or the other"
     @assert !((zb_forcing_dissipation || zb_forcing_momentum) && bc == "periodic")   "ZB forcing breaks on a periodic domain"
+    @assert closure_placement in ["substep","step"] "Closure placement '$closure_placement' unsupported."
 end
 
 """
@@ -232,6 +237,10 @@ Creates a Parameter struct with following options and default values
     bc::String="periodic"               # "periodic" or anything else for nonperiodic
     α::Float64 = 2                      # lateral boundary condition parameter
                                         # 0 free-slip, 0<α<2 partial-slip, 2 no-slip
+
+    # CLOSURE OPTIONS
+    closure=nothing                     # subgrid closure: an object with a `closure_tendencies!` method, or nothing
+    closure_placement::String="substep" # "substep" (every RK substep) or "step" (once per time step with the dissipation)
 
     # PARAMETERS FOR ADJOINT METHOD
     data_steps::StepRange{Int,Int} = 0:1:0      # Timesteps where data exists
