@@ -107,8 +107,8 @@ end
 function ZB_forcing!(S, u, v)
 
     Diag = S.Diag
-    @unpack zb_filtered, N  = S.parameters
-    @unpack γ₀, ζ, ζsq, D, Dsq, Dhat, Dhatsq, Dhatq = Diag.ZBVars
+    @unpack zb_filtered, N, zb_γ₀ = S.parameters
+    @unpack ζ, ζsq, D, Dsq, Dhat, Dhatsq, Dhatq = Diag.ZBVars
     @unpack ζD, ζDT, ζDhat, ζsqT, trace = Diag.ZBVars
     @unpack dudx, dudy, dvdx, dvdy = Diag.ZBVars
 
@@ -121,7 +121,7 @@ function ZB_forcing!(S, u, v)
 
     @unpack halo, haloη, ep, nux, nuy, nvx, nvy = S.grid
 
-    κ_BC = - γ₀ * Δ^2
+    κ_BC = - convert(eltype(ζ), zb_γ₀) * Δ^2
 
     ∂x!(dudx, u)
     ∂y!(dudy, u)

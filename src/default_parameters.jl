@@ -75,6 +75,7 @@
     zb_forcing_dissipation::Bool=false  # add ZB forcing term to dissipation calculation? (i.e. once per timestep)
     zb_filtered::Bool=true              # apply a filter to entries in the forcing tensor?
     N::Int=1                            # how many times to apply filter to entries in ZB forcing tensor
+    zb_γ₀::Float64=0.3                  # coefficient of the ZB forcing term, κ = -zb_γ₀*Δ^2
 
     # CLOSURE OPTIONS
     closure=nothing                     # subgrid closure: an object with a `closure_tendencies!` method, or nothing

@@ -472,8 +472,6 @@ end
     dvdx::Array{T,2} = zeros(T,nvx+2*halo-1,nvy+2*halo)    # ∂v/∂x
     dvdy::Array{T,2} = zeros(T,nvx+2*halo,nvy+2*halo-1)    # ∂v/∂y
 
-    γ₀::T=0.3                       # coefficient in parameterization term
-
     ζ::Array{T,2} = zeros(T,nqx,nqy)      # relative vorticity, cell corners
     ζsq::Array{T,2} = zeros(T,nqx,nqy)    # relative vorticity squared, cell corners
 
