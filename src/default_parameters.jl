@@ -80,6 +80,9 @@
     closure=nothing                     # subgrid closure: an object with a `closure_tendencies!` method, or nothing
     closure_placement::String="substep" # "substep" (every RK substep) or "step" (once per time step with the dissipation)
 
+    # OBSERVER OPTIONS
+    observer=nothing                    # an object with an `observe!` method, called with the state every time step, or nothing
+
     # MOMENTUM ADVECTION OPTIONS
     adv_scheme::String="ArakawaHsu"     # "Sadourny" or "ArakawaHsu"
     dynamics::String="nonlinear"        # "linear" or "nonlinear"
@@ -241,6 +244,9 @@ Creates a Parameter struct with following options and default values
     # CLOSURE OPTIONS
     closure=nothing                     # subgrid closure: an object with a `closure_tendencies!` method, or nothing
     closure_placement::String="substep" # "substep" (every RK substep) or "step" (once per time step with the dissipation)
+
+    # OBSERVER OPTIONS
+    observer=nothing                    # an object with an `observe!` method, called with the state every time step, or nothing
 
     # PARAMETERS FOR ADJOINT METHOD
     data_steps::StepRange{Int,Int} = 0:1:0      # Timesteps where data exists

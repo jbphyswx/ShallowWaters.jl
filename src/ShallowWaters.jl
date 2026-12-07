@@ -24,6 +24,7 @@ module ShallowWaters
     include("tracer_advection.jl")
     include("zanna_bolton_forcing.jl")
     include("closure.jl")
+    include("observer.jl")
 
     include("feedback.jl")
     include("output.jl")

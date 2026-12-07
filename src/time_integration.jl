@@ -47,6 +47,7 @@ function time_integration(S::ModelSetup{T,Tprog}) where {T<:AbstractFloat,Tprog<
     feedback = feedback_init(S)
     netCDFfiles = NcFiles(feedback,S)
     output_nc!(0,netCDFfiles,Prog,Diag,S)
+    S.parameters.observer === nothing || observe!(S.parameters.observer,0,u,v,η,S)
 
     nans_detected = false
     t = 0           # model time
@@ -288,6 +289,7 @@ function time_integration(S::ModelSetup{T,Tprog}) where {T<:AbstractFloat,Tprog<
         feedback.i = i
         feedback!(Prog,feedback,S)
         output_nc!(i,netCDFfiles,Prog,Diag,S)       # uses u0,v0,η0
+        S.parameters.observer === nothing || observe!(S.parameters.observer,i,u0,v0,η0,S)
 
         if feedback.nans_detected
             break
